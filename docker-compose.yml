@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    container_name: binance-bot
+    env_file:
+      - .env
+    volumes:
+      - ./database:/app/database
+    # Scan all pairs (default)
+    command: ["scan", "--start", "2024-01-01", "--min-volume", "100000"]
+    # Or backtest a single symbol:
+    # command: ["backtest", "--symbol", "BTCUSDT", "--start", "2024-01-01"]
